@@ -1,15 +1,45 @@
 # Personalised Reference Genomes for Cancer Genomics
 
-**Zack Guo · BSc Cancer Biomedicine final-year project, 2026–27**  
+**Zack Guo · BSc Cancer Biomedicine final-year project, December 2026 – April 2027**  
 UCL Cancer Institute · Supervised by Professor Nicholas McGranahan
 
 Can we identify changes in a lung tumour more reliably if we use the patient's own genome as the reference? In this project, I will use sequencing data from the TRACERx study to investigate where a personalised reference improves on the standard human reference genome, GRCh38.
 
-## Planned analyses
+## How I will assess whether personalisation helps
 
-1. **Build a reference for each patient.** I will use long-read whole-genome sequencing of matched normal samples to assemble the two inherited haplotypes and assess the quality of each assembly.
-2. **Compare the same samples against both references.** I will examine how reference choice affects read alignment, the detection of somatic mutations and structural variants, and estimates of copy number and gene expression.
-3. **Investigate disagreements.** Where the two analyses differ, I will compare the underlying read evidence and examine whether inherited sequence differences explain the discrepancy.
+For each patient, I plan to analyse the same matched tumour and normal samples against GRCh38 and a personalised diploid reference. I will compare results within patients, keeping the analysis settings comparable and documenting any changes needed for a diploid reference.
+
+| Analysis | What I will compare | How I will assess the difference |
+| --- | --- | --- |
+| Read alignment | Coverage, ambiguous mappings and callable bases | Identify regions that gain or lose usable coverage and trace where the same reads map under each reference. |
+| Somatic SNVs and indels | Shared calls, calls unique to either reference and variant allele fractions | Check discordant calls against independent evidence. Where a truth set exists, compare precision and recall within its validated regions. |
+| Structural variants | Breakpoint locations, event types and supporting reads | Match equivalent events across references and check whether independent reads or calls support each rearrangement. |
+| Copy number | Segment boundaries, gains, losses and allele-specific estimates | Compare calls with independent copy-number evidence where available, paying particular attention to apparent HLA allele loss. |
+| RNA expression | Gene counts and allelic imbalance at matched loci | Check whether changes reflect reassignment of reads, differences in annotation or DNA copy number. |
+
+I will report results separately for regions that can be compared directly and sequences that GRCh38 does not represent. Where independent validation is unavailable, I will report agreement and uncertainty. A higher call count alone cannot establish greater accuracy.
+
+If multi-region data are available, I will also ask whether changing the reference changes which mutations appear shared across tumour regions. For example, a mutation may appear confined to one region because another region had insufficient coverage at that site.
+
+## Workflow and progress
+
+The tools below are candidates. The final choices will depend on the sequencing platform, available datasets and existing workflows in the group.
+
+| Step | Task and expected output | Techniques and candidate tools | Status |
+| --- | --- | --- | --- |
+| 1 | Define the primary comparison and review published approaches. | Literature review, including [PRCGAP](https://github.com/yos-sk/PRCGAP) | In progress |
+| 2 | Record available tumour regions, matched normal samples, sequencing platforms and validation data. | Sample inventory and coverage summaries | Planned |
+| 3 | Assemble both germline haplotypes for each patient or review existing assemblies. | Long-read de novo assembly and phasing with hifiasm or Verkko | Planned |
+| 4 | Assess assembly completeness, continuity and base accuracy. Flag unreliable regions. | Contig N50, k-mer completeness and QV with Merqury where applicable | Planned |
+| 5 | Map coordinates between each haplotype and GRCh38. Record ambiguous and unmappable intervals. | Whole-genome alignment, minimap2, coordinate liftover, BEDTools | Planned |
+| 6 | Align matched DNA reads to both references and assess haplotype ambiguity. | minimap2 for long reads or BWA-MEM2 for short reads, SAMtools, haplotype-specific k-mers | Planned |
+| 7 | Compare alignment quality and callable sequence by patient and genomic region. | mosdepth, SAMtools, BEDTools | Planned |
+| 8 | Call and match somatic SNVs and indels across references. | Paired variant calling with DeepSomatic or Mutect2 as appropriate, bcftools, allele-aware matching | Planned |
+| 9 | Compare somatic rearrangements and inspect discordant breakpoints. | Long-read SV calling with nanomonsv where applicable, breakpoint and sequence comparison, IGV | Planned |
+| 10 | Compare copy-number profiles and investigate allele-specific changes at HLA loci. | Tumour-to-normal depth ratios, B-allele frequencies, segmentation | Planned |
+| 11 | Compare expression estimates using corresponding gene annotations if RNA-seq data are available. | Annotation transfer with Liftoff, splice-aware alignment with STAR for short reads, gene and allele counts | Planned |
+| 12 | Validate discordant findings and summarise gains and losses across patients and genomic regions. | Independent evidence, paired comparisons and visualisation in Python and R | Planned |
+| 13 | Document the final methods and share results cleared for public release. | Reproducible scripts, figures and analysis notes | Planned |
 
 ## Why the HLA region is of particular interest
 
