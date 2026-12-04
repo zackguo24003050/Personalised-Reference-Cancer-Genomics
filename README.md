@@ -19,6 +19,12 @@ For each patient, I plan to analyse the same matched tumour and normal samples a
 
 I will report results separately for regions that can be compared directly and sequences that GRCh38 does not represent. Where independent validation is unavailable, I will report agreement and uncertainty. A higher call count alone cannot establish greater accuracy.
 
+## Does reference choice change the biological conclusions?
+
+I will examine whether the two analyses implicate the same cancer genes and pathways. For example, if an alteration in a known lung cancer gene appears under only one reference, I will trace the difference back to the variant call, local coverage and gene annotation.
+
+If the RNA-seq data support a biological comparison with sufficient independent samples, I will repeat that comparison under each reference using the same samples, statistical model and set of comparable genes. I will compare gene-level effect sizes and run gene set enrichment analysis (GSEA) on both ranked gene lists. For pathways that shift in rank or direction, I will examine which genes drive the change, particularly in antigen presentation and other immune pathways. These comparisons measure how sensitive the conclusions are to reference choice. Establishing accuracy requires independent evidence.
+
 If multi-region data are available, I will also ask whether changing the reference changes which mutations appear shared across tumour regions. For example, a mutation may appear confined to one region because another region had insufficient coverage at that site.
 
 ## Workflow and progress
@@ -39,7 +45,10 @@ The tools below are candidates. The final choices will depend on the sequencing 
 | 10 | Compare copy-number profiles and investigate allele-specific changes at HLA loci. | Tumour-to-normal depth ratios, B-allele frequencies, segmentation | Planned |
 | 11 | Compare expression estimates using corresponding gene annotations if RNA-seq data are available. | Annotation transfer with Liftoff, splice-aware alignment with STAR for short reads, gene and allele counts | Planned |
 | 12 | Validate discordant findings and summarise gains and losses across patients and genomic regions. | Independent evidence, paired comparisons and visualisation in Python and R | Planned |
-| 13 | Document the final methods and share results cleared for public release. | Reproducible scripts, figures and analysis notes | Planned |
+| 13 | Compare affected cancer genes and, where possible, mutation sharing across tumour regions. | Variant consequence annotation (Ensembl VEP), cancer gene lists and regional coverage checks | Planned |
+| 14 | Repeat the same differential expression analysis under each reference and compare effect sizes and gene rankings. | DESeq2 with a study design accounting for patient structure | Conditional on RNA-seq data and replication |
+| 15 | Compare pathway enrichment and identify the genes driving differences. | GSEA with fgsea, GO and KEGG gene sets, normalised enrichment scores, adjusted P values and leading-edge genes | Conditional on step 14 |
+| 16 | Document the final methods and share results cleared for public release. | Reproducible scripts, figures and analysis notes | Planned |
 
 ## Why the HLA region is of particular interest
 
