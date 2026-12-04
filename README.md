@@ -3,7 +3,9 @@
 **Zack Guo · BSc Cancer Biomedicine final-year project, December 2026 – April 2027**  
 UCL Cancer Institute · Supervised by Professor Nicholas McGranahan
 
-Can we identify changes in a lung tumour more reliably if we use the patient's own genome as the reference? In this project, I will use sequencing data from the TRACERx study to investigate where a personalised reference improves on the standard human reference genome, GRCh38.
+To identify mutations acquired by a lung tumour, researchers compare DNA from the tumour with DNA from the same patient's normal tissue. They usually align sequencing reads from both samples to the standard human reference genome, GRCh38. In regions where the patient's inherited DNA differs substantially from GRCh38, reads may align to the wrong location or fail to align at all. This can hide genuine tumour mutations or lead to false mutation calls.
+
+Using data from the TRACERx study, I will test whether a reference that represents both copies of each patient's inherited genome improves somatic mutation detection. I am particularly interested in the HLA region, where extensive variation between individuals and similarities between genes make read alignment especially difficult.
 
 ## How I will assess whether personalisation helps
 
