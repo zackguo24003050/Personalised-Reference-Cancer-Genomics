@@ -27,7 +27,7 @@ The tools below are candidates. The final choices will depend on the sequencing 
 
 | Step | Task and expected output | Techniques and candidate tools | Status |
 | --- | --- | --- | --- |
-| 1 | Define the primary comparison and review published approaches. | Literature review, including [PRCGAP](https://github.com/yos-sk/PRCGAP) | In progress |
+| 1 | Define the primary comparison and review published approaches. | Literature review | In progress |
 | 2 | Record available tumour regions, matched normal samples, sequencing platforms and validation data. | Sample inventory and coverage summaries | Planned |
 | 3 | Assemble both germline haplotypes for each patient or review existing assemblies. | Long-read de novo assembly and phasing with hifiasm or Verkko | Planned |
 | 4 | Assess assembly completeness, continuity and base accuracy. Flag unreliable regions. | Contig N50, k-mer completeness and QV with Merqury where applicable | Planned |
