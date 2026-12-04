@@ -16,6 +16,12 @@ For each patient, I plan to analyse the same matched tumour and normal samples a
 | Structural variants | Breakpoint locations, event types and supporting reads | Match equivalent events across references and check whether independent reads or calls support each rearrangement. |
 | Copy number | Segment boundaries, gains, losses and allele-specific estimates | Compare calls with independent copy-number evidence where available, paying particular attention to apparent HLA allele loss. |
 | RNA expression | Gene counts and allelic imbalance at matched loci | Check whether changes reflect reassignment of reads, differences in annotation or DNA copy number. |
+| Cancer gene alterations | Which known cancer genes carry potentially functional alterations in each tumour | Trace changes in gene or consequence assignments to differences in variant calls, callable sequence or transcript annotation. |
+| Mutation sharing across tumour regions | Mutations detected in all, some or only one sampled region | Recheck coverage and allele support in each region before interpreting a change in the sharing pattern. |
+| Differential expression | Log fold changes, effect directions and gene rankings for the same biological contrast | Fit the same DESeq2 model to both count matrices and examine whether shifts in effect size track changes in read assignment. |
+| Pathway enrichment | GO and KEGG gene set rankings, normalised enrichment scores and adjusted P values | Run GSEA on both rankings using the same gene universe. Compare leading-edge genes to identify what drives shifts in pathways such as antigen presentation. |
+
+Multi-region comparisons require multiple tumour samples per patient. Differential expression and enrichment analyses depend on a suitable biological contrast and sufficient independent RNA-seq samples. These analyses show which biological conclusions depend on reference choice. Independent validation helps establish which interpretation is better supported.
 
 I will report results separately for regions that can be compared directly and sequences that GRCh38 does not represent. Where independent validation is unavailable, I will report agreement and uncertainty. A higher call count alone cannot establish greater accuracy.
 
